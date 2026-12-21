@@ -111,7 +111,7 @@ func ParseError(err error) (*RestErr, bool) {
 
 func NewBadRequestError(message string, args ...any) *RestErr {
 	return &RestErr{
-		Message:   fmt.Sprintf(message, args...),
+		Message:   format(message, args...),
 		Err:       "bad request",
 		Code:      http.StatusBadRequest,
 		Timestamp: time.Now(),
@@ -130,7 +130,7 @@ func NewBadRequestValidationError(message string, causes []Causes) *RestErr {
 
 func NewInternalServerError(message string, args ...any) *RestErr {
 	return &RestErr{
-		Message:   fmt.Sprintf(message, args...),
+		Message:   format(message, args...),
 		Err:       "internal server error",
 		Code:      http.StatusInternalServerError,
 		Timestamp: time.Now(),
@@ -139,7 +139,7 @@ func NewInternalServerError(message string, args ...any) *RestErr {
 
 func NewNotFoundError(message string, args ...any) *RestErr {
 	return &RestErr{
-		Message:   fmt.Sprintf(message, args...),
+		Message:   format(message, args...),
 		Err:       "not found",
 		Code:      http.StatusNotFound,
 		Timestamp: time.Now(),
@@ -148,7 +148,7 @@ func NewNotFoundError(message string, args ...any) *RestErr {
 
 func NewForbiddenError(message string, args ...any) *RestErr {
 	return &RestErr{
-		Message:   fmt.Sprintf(message, args...),
+		Message:   format(message, args...),
 		Err:       "forbidden",
 		Code:      http.StatusForbidden,
 		Timestamp: time.Now(),
@@ -157,7 +157,7 @@ func NewForbiddenError(message string, args ...any) *RestErr {
 
 func NewUnauthorizedError(message string, args ...any) *RestErr {
 	return &RestErr{
-		Message:   fmt.Sprintf(message, args...),
+		Message:   format(message, args...),
 		Err:       "unauthorized",
 		Code:      http.StatusUnauthorized,
 		Timestamp: time.Now(),
@@ -166,7 +166,7 @@ func NewUnauthorizedError(message string, args ...any) *RestErr {
 
 func NewBadGatewayError(message string, args ...any) *RestErr {
 	return &RestErr{
-		Message:   fmt.Sprintf(message, args...),
+		Message:   format(message, args...),
 		Err:       "bad gateway",
 		Code:      http.StatusBadGateway,
 		Timestamp: time.Now(),
@@ -175,7 +175,7 @@ func NewBadGatewayError(message string, args ...any) *RestErr {
 
 func NewConflictError(message string, args ...any) *RestErr {
 	return &RestErr{
-		Message:   fmt.Sprintf(message, args...),
+		Message:   format(message, args...),
 		Err:       "conflict",
 		Code:      http.StatusConflict,
 		Timestamp: time.Now(),
@@ -194,7 +194,7 @@ func NewUnprocessableEntityError(message string, causes []Causes) *RestErr {
 
 func NewTooManyRequestsError(message string, args ...any) *RestErr {
 	return &RestErr{
-		Message:   fmt.Sprintf(message, args...),
+		Message:   format(message, args...),
 		Err:       "too many requests",
 		Code:      http.StatusTooManyRequests,
 		Timestamp: time.Now(),
@@ -203,7 +203,7 @@ func NewTooManyRequestsError(message string, args ...any) *RestErr {
 
 func NewServiceUnavailableError(message string, args ...any) *RestErr {
 	return &RestErr{
-		Message:   fmt.Sprintf(message, args...),
+		Message:   format(message, args...),
 		Err:       "service unavailable",
 		Code:      http.StatusServiceUnavailable,
 		Timestamp: time.Now(),
@@ -212,7 +212,7 @@ func NewServiceUnavailableError(message string, args ...any) *RestErr {
 
 func NewGatewayTimeoutError(message string, args ...any) *RestErr {
 	return &RestErr{
-		Message:   fmt.Sprintf(message, args...),
+		Message:   format(message, args...),
 		Err:       "gateway timeout",
 		Code:      http.StatusGatewayTimeout,
 		Timestamp: time.Now(),
@@ -221,7 +221,7 @@ func NewGatewayTimeoutError(message string, args ...any) *RestErr {
 
 func NewPreconditionFailedError(message string, args ...any) *RestErr {
 	return &RestErr{
-		Message:   fmt.Sprintf(message, args...),
+		Message:   format(message, args...),
 		Err:       "precondition failed",
 		Code:      http.StatusPreconditionFailed,
 		Timestamp: time.Now(),
@@ -230,7 +230,7 @@ func NewPreconditionFailedError(message string, args ...any) *RestErr {
 
 func NewNotAcceptableError(message string, args ...any) *RestErr {
 	return &RestErr{
-		Message:   fmt.Sprintf(message, args...),
+		Message:   format(message, args...),
 		Err:       "not acceptable",
 		Code:      http.StatusNotAcceptable,
 		Timestamp: time.Now(),
@@ -239,7 +239,7 @@ func NewNotAcceptableError(message string, args ...any) *RestErr {
 
 func NewLengthRequiredError(message string, args ...any) *RestErr {
 	return &RestErr{
-		Message:   fmt.Sprintf(message, args...),
+		Message:   format(message, args...),
 		Err:       "length required",
 		Code:      http.StatusLengthRequired,
 		Timestamp: time.Now(),
@@ -248,7 +248,7 @@ func NewLengthRequiredError(message string, args ...any) *RestErr {
 
 func NewUnsupportedMediaTypeError(message string, args ...any) *RestErr {
 	return &RestErr{
-		Message:   fmt.Sprintf(message, args...),
+		Message:   format(message, args...),
 		Err:       "unsupported media type",
 		Code:      http.StatusUnsupportedMediaType,
 		Timestamp: time.Now(),
@@ -257,7 +257,7 @@ func NewUnsupportedMediaTypeError(message string, args ...any) *RestErr {
 
 func NewExpectationFailedError(message string, args ...any) *RestErr {
 	return &RestErr{
-		Message:   fmt.Sprintf(message, args...),
+		Message:   format(message, args...),
 		Err:       "expectation failed",
 		Code:      http.StatusExpectationFailed,
 		Timestamp: time.Now(),
@@ -276,7 +276,7 @@ func NewConflictValidationError(message string, causes []Causes) *RestErr {
 
 func NewRequestTimeoutError(message string, args ...any) *RestErr {
 	return &RestErr{
-		Message:   fmt.Sprintf(message, args...),
+		Message:   format(message, args...),
 		Err:       "request timeout",
 		Code:      http.StatusRequestTimeout,
 		Timestamp: time.Now(),
@@ -285,9 +285,16 @@ func NewRequestTimeoutError(message string, args ...any) *RestErr {
 
 func NewHttpVersionNotSupportedError(message string, args ...any) *RestErr {
 	return &RestErr{
-		Message:   fmt.Sprintf(message, args...),
+		Message:   format(message, args...),
 		Err:       "http version not supported",
 		Code:      http.StatusHTTPVersionNotSupported,
 		Timestamp: time.Now(),
 	}
+}
+
+func format(message string, args ...any) string {
+	if len(args) == 0 {
+		return message
+	}
+	return fmt.Sprintf(message, args...)
 }
